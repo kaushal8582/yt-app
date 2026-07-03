@@ -63,7 +63,7 @@ export default function KeywordSuggestion({ navigation }) {
     try {
       await Share.open({
         message: `Keywords for "${title}":\n${keywords.map(k => k.keyword).join(', ')}`,
-        title: 'Y TOOL Keywords',
+        title: 'VTag Keywords',
       });
     } catch {
       // user cancelled

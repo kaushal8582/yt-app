@@ -2,7 +2,6 @@ import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
-  TextInput,
   ScrollView,
   TouchableOpacity,
   StyleSheet,
@@ -25,6 +24,7 @@ import { fetchVideoMetadata } from '../api/videoApi';
 import { getHistory } from '../utils/history';
 import { TEAL, RED } from '../constants/theme';
 import { useDrawer } from '../context/DrawerContext';
+import UrlInput from '../components/UrlInput';
 
 const POPULAR_TOOLS = [
   { id: '1', label: 'Video Tags\nExtractor', Icon: VideoTagsIcon, screen: 'VideoTagsExtractor' },
@@ -127,7 +127,7 @@ const Home = ({ navigation }) => {
             <View style={styles.logoIcon}>
               <View style={styles.logoPlay} />
             </View>
-            <Text style={styles.logoText}>TOOL</Text>
+            <Text style={styles.logoText}>VTag</Text>
           </View>
 
           <TouchableOpacity
@@ -142,15 +142,14 @@ const Home = ({ navigation }) => {
         </View>
 
         <View style={styles.searchWrap}>
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Enter video url"
-            placeholderTextColor="#AAAAAA"
+          <UrlInput
             value={url}
             onChangeText={setUrl}
+            placeholder="Enter video url"
             editable={!loading}
             onSubmitEditing={handleGo}
             returnKeyType="go"
+            containerStyle={styles.searchInputWrap}
           />
           <TouchableOpacity
             style={[styles.goBtn, loading && styles.goBtnDisabled]}
@@ -277,15 +276,11 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginTop: 6,
     marginBottom: 12,
-    borderWidth: 1.5,
-    borderColor: TEAL,
-    borderRadius: 28,
-    paddingLeft: 18,
-    paddingRight: 6,
-    height: 52,
-    backgroundColor: '#fff',
+    gap: 8,
   },
-  searchInput: { flex: 1, fontSize: 15, color: '#333', paddingVertical: 0 },
+  searchInputWrap: {
+    flex: 1,
+  },
   goBtn: {
     width: 42,
     height: 42,

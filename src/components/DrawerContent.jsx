@@ -18,7 +18,7 @@ export default function DrawerMenu({ onNavigate, onClose }) {
         <View style={styles.logoIcon}>
           <View style={styles.logoPlay} />
         </View>
-        <Text style={styles.logoText}>Y TOOL</Text>
+        <Text style={styles.logoText}>VTag</Text>
       </View>
 
       {MENU_ITEMS.map(item => (

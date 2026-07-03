@@ -2,13 +2,13 @@ import React from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
 } from 'react-native';
 import { TEAL } from '../constants/theme';
 import { useDrawer } from '../context/DrawerContext';
+import UrlInput from './UrlInput';
 
 export default function ToolSearchBar({
   url,
@@ -20,17 +20,14 @@ export default function ToolSearchBar({
 }) {
   return (
     <>
-      <View style={styles.searchWrap}>
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Enter video/channel url"
-          placeholderTextColor="#AAAAAA"
-          value={url}
-          onChangeText={onChangeUrl}
-          editable={!loading}
-          returnKeyType="done"
-        />
-      </View>
+      <UrlInput
+        value={url}
+        onChangeText={onChangeUrl}
+        placeholder="Enter video/channel url"
+        editable={!loading}
+        returnKeyType="done"
+        containerStyle={styles.searchWrapMargin}
+      />
       <View style={styles.actionRow}>
         <TouchableOpacity
           style={[styles.pasteBtn, loading && styles.btnDisabled]}
@@ -106,22 +103,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginHorizontal: 8,
   },
-  searchWrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: TEAL,
-    borderRadius: 28,
-    paddingHorizontal: 18,
-    height: 52,
-    backgroundColor: '#fff',
+  searchWrapMargin: {
     marginBottom: 14,
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: 15,
-    color: '#333',
-    paddingVertical: 0,
   },
   actionRow: {
     flexDirection: 'row',

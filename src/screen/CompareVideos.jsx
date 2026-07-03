@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  TextInput,
   ScrollView,
   TouchableOpacity,
   StyleSheet,
@@ -14,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { ScreenHeader } from '../components/ToolSearchBar';
+import UrlInput from '../components/UrlInput';
 import { compareVideos } from '../api/videoApi';
 import { TEAL, PAGE_BG } from '../constants/theme';
 
@@ -59,11 +59,21 @@ export default function CompareVideos({ navigation }) {
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.inputWrap}>
           <Text style={styles.inputLabel}>Video 1 URL</Text>
-          <TextInput style={styles.input} placeholder="YouTube URL" value={url1} onChangeText={setUrl1} placeholderTextColor="#AAA" />
+          <UrlInput
+            value={url1}
+            onChangeText={setUrl1}
+            placeholder="YouTube URL"
+            containerStyle={styles.input}
+          />
         </View>
         <View style={styles.inputWrap}>
           <Text style={styles.inputLabel}>Video 2 URL</Text>
-          <TextInput style={styles.input} placeholder="YouTube URL" value={url2} onChangeText={setUrl2} placeholderTextColor="#AAA" />
+          <UrlInput
+            value={url2}
+            onChangeText={setUrl2}
+            placeholder="YouTube URL"
+            containerStyle={styles.input}
+          />
         </View>
         <TouchableOpacity style={styles.btn} onPress={handleCompare} disabled={loading}>
           {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Compare Tags</Text>}
@@ -90,14 +100,9 @@ const styles = StyleSheet.create({
   inputWrap: { marginBottom: 12 },
   inputLabel: { fontSize: 13, fontWeight: '600', color: '#444', marginBottom: 6 },
   input: {
-    borderWidth: 1.5,
-    borderColor: TEAL,
     borderRadius: 12,
-    paddingHorizontal: 14,
     height: 48,
-    backgroundColor: '#fff',
-    fontSize: 14,
-    color: '#333',
+    paddingLeft: 14,
   },
   btn: {
     backgroundColor: TEAL,

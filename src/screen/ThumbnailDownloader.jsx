@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  TextInput,
   Image,
   ScrollView,
   TouchableOpacity,
@@ -16,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { fetchVideoMetadata } from '../api/videoApi';
 import { downloadImage } from '../utils/downloadImage';
+import UrlInput from '../components/UrlInput';
 
 const TEAL = '#1DB9A8';
 
@@ -129,17 +129,14 @@ const ThumbnailDownloader = ({ navigation }) => {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled">
-        <View style={styles.searchWrap}>
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Enter video/channel url"
-            placeholderTextColor="#AAAAAA"
-            value={url}
-            onChangeText={setUrl}
-            editable={!loading}
-            returnKeyType="done"
-          />
-        </View>
+        <UrlInput
+          value={url}
+          onChangeText={setUrl}
+          placeholder="Enter video/channel url"
+          editable={!loading}
+          returnKeyType="done"
+          containerStyle={styles.searchWrap}
+        />
 
         <View style={styles.actionRow}>
           <TouchableOpacity
@@ -245,21 +242,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   searchWrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: TEAL,
-    borderRadius: 28,
-    paddingHorizontal: 18,
-    height: 52,
-    backgroundColor: '#fff',
     marginBottom: 14,
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: 15,
-    color: '#333',
-    paddingVertical: 0,
   },
   actionRow: {
     flexDirection: 'row',

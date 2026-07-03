@@ -19,7 +19,7 @@ export default function AboutScreen({ navigation }) {
 
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.card}>
-          <Text style={styles.appName}>Y TOOL</Text>
+          <Text style={styles.appName}>VTag</Text>
           <Text style={styles.version}>Version 1.0.0</Text>
           <Text style={styles.desc}>
             YouTube creator toolkit — extract video tags, keywords, thumbnails, compare
